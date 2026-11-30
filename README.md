@@ -20,7 +20,24 @@ ImageText — утилита, которая принимает изображе
    ```bash
    git clone https://github.com/KolkiRik/fpl-ImageText.git
    ```
-2. Установите необходимые зависимости (poetry сам создаст окружение):
+2. Настройте работу make:
+   На macOS make входит в инструменты разработчика Apple:
+
+   ```sh
+   xcode-select --install
+   ```
+
+   На Windows установите [MSYS2](https://www.msys2.org/), откройте терминал
+   MSYS2 UCRT64 и выполните:
+
+   ```sh
+   pacman -S make
+   ``` 
+
+   Дополнительно на Windows:
+   После установки, добавьте путь к папке, где установлен make (к примеру, msys64\usr\bin) в параметры среды Path, чтобы запускать make можно было из терминала powershell
+
+3. Установите необходимые зависимости (poetry сам создаст окружение):
    ```bash
    make install
    ```
@@ -37,3 +54,9 @@ ImageText — утилита, которая принимает изображе
    ```bash
    poetry run python src/main.py
    ```
+
+
+
+##  Будущие добавления в проект:
+   * API
+   *
