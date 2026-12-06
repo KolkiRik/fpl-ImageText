@@ -1,5 +1,6 @@
 import easyocr  # 1.7.2
-from pydantic import BaseModel
+import numpy as np
+from pydantic import BaseModel, Field
 
 
 class TextBlock(BaseModel):
@@ -12,19 +13,19 @@ class TextBlock(BaseModel):
 
     """
 
-    box_coords: list[list[float]]
+    box_coords: list[list[float]] = Field(min_length=4, max_length=4)
     text: str
-    confidence: float
+    confidence: float = Field(ge=0, le=1)
 
 
 class Reader:
     """Класс модели EasyOCR - считывание текста."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Загружает модель EasyOCR один раз, чтобы не пересоздавать её при каждом вызове."""
         self.model = easyocr.Reader(["en", "ru"], gpu=False)  # gpu=False - будем работать на CPU
 
-    def recognize(self, image) -> list[TextBlock]:
+    def recognize(self, image: np.ndarray) -> list[TextBlock]:
         """Функция распознования текста на изображении.
 
         Args:
@@ -35,4 +36,7 @@ class Reader:
 
         """
         raw_text = self.model.readtext(image)
-        return [TextBlock(box_coords=raw_b, text=raw_t, confidence=float(raw_c)) for raw_b, raw_t, raw_c in raw_text]
+        return [
+            TextBlock(box_coords=raw_b, text=raw_t, confidence=float(raw_c))
+            for raw_b, raw_t, raw_c in raw_text
+        ]

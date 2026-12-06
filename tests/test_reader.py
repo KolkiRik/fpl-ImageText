@@ -7,7 +7,7 @@ sys.modules["easyocr"] = Mock()
 from src.modules.reader import Reader, TextBlock
 
 
-def test_text_block():
+def test_text_block() -> None:
     """Проверяет.....заглушка."""
     block = TextBlock(box_coords=[[0, 0], [0, 1], [1, 1], [1, 0]], text="Привет", confidence=0.95)
 
@@ -16,7 +16,7 @@ def test_text_block():
     assert block.confidence == 0.95
 
 
-def test_reader_recognize():
+def test_reader_recognize() -> None:
     """Проверяет.....заглушка."""
     reader = Reader.__new__(Reader)
 
