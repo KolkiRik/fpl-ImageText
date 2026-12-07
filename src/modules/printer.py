@@ -14,6 +14,7 @@ def render_text(text: str, font_path: str, size: int, target_w: int, target_h: i
 
     Returns:
         numpy-массив формы (высота, ширина, 3) в формате RGB (?).
+
     """
     img = Image.new("RGB", (target_w * 3, target_h * 3), (0, 0, 0))
     # изменить RGB на L, когда научимся переводить распознаваемое изображение в градации серого
