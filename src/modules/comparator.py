@@ -1,8 +1,9 @@
-import numpy as np, cv2
+import cv2
+import numpy as np
+
 
 def glyph_similarity(crop_gray: np.ndarray, rendered: np.ndarray) -> float:
-    """
-    Функция вырезает фрагмент из изображения по заданным угловым координатам
+    """Функция возвращает меру схожести нарисованного изображения и эталона.
 
     Args:
         crop_gray: фрагмент загруженного изображения в виде numpy-массива формы (высота, ширина, 3).
@@ -19,4 +20,4 @@ def glyph_similarity(crop_gray: np.ndarray, rendered: np.ndarray) -> float:
         union = (c | r).sum()
         return inter / union if union else 0.0
     except ValueError:
-        return 0.0 # ЗАТЫЧКА против разноразмерных вырезок, исправим позже!
+        return 0.0  # ЗАТЫЧКА против разноразмерных вырезок, исправим позже!
