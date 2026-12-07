@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 
 
-def glyph_similarity(crop_gray, rendered) -> float:
+def glyph_similarity(crop_gray: np.ndarray, rendered: np.ndarray) -> float:
     """Возвращает меру схожести нарисованного изображения и эталона."""
     c = cv2.normalize(crop_gray, None, 0, 255, cv2.NORM_MINMAX)
     c = (c > 127).astype(np.uint8)

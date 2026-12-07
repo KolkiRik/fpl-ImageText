@@ -12,5 +12,6 @@ def load_image(path: str) -> np.ndarray:
         numpy-массив формы (высота, ширина, 3) в формате RGB.
 
     """
-    image = Image.open(path).convert("RGB")
-    return np.array(image)
+    with Image.open(path) as image:
+        rgb_image = image.convert("RGB")
+    return np.array(rgb_image)

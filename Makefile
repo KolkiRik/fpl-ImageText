@@ -11,19 +11,12 @@ test: ## Запустить тесты
 	poetry run python -m pytest
 
 lint: ## Проверить код линтерами
-	poetry run ruff check src/. tests/.
-	poetry run black --check src/. tests/.
-	poetry run isort --check-only src/. tests/.
+	poetry run ruff check src tests
+	poetry run ruff format --check src tests
 
 format: ## Отформатировать код
-	poetry run ruff check --fix --unsafe-fixes src/. tests/.
-	poetry run black src/. tests/.
-	poetry run isort src/. tests/.
+	poetry run ruff check --fix src tests
+	poetry run ruff format src tests
 
-run: ## Запустить прототип
-	poetry run python src/main.py
-
-clean: ## Очистить кэш и временные файлы
-	find . -type d -name "__pycache__" -exec rm -rf {} +
-	find . -type f -name "*.pyc" -delete
-	rm -rf .pytest_cache .ruff_cache .mypy_cache
+run: ## Запустить прототип с тестовыми файлами (с проверкой логирования несуществующего файла)
+	poetry run python src/main.py data/test_hello.png data/test_four_lines.jpg data/test_hello_eng.png data/test_three_lines_eng.png data/fake.png
