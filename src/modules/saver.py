@@ -8,7 +8,7 @@ def save_image(img_array: np.ndarray, path: str, mode: str = "L") -> None:
     Args:
         img_array: изображение в виде numpy-массива формы (высота, ширина, 3).
         path: путь к файлу сохранения.
-        mode: режим сохранения (по умолчанию L).
+        mode: цветовой режим изображения (L - градации серого, RGB - цветное изображение).
 
     """
     image = Image.fromarray(img_array, mode=mode)

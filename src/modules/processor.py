@@ -1,10 +1,11 @@
+from pathlib import Path
+
 from pydantic import BaseModel, Field, field_validator
 
-from modules.comparator import glyph_similarity
 from modules.cropper import get_image_text_fragment
 from modules.loader import load_image
-from modules.printer import render_text
 from modules.reader import Reader, TextBlock
+from modules.saver import save_image
 
 
 class TextBlockResult(TextBlock):
@@ -53,16 +54,16 @@ class ImageProcessor:
         image = load_image(image_path)
         blocks = self.reader.recognize(image)
         result = []
-        for block in blocks:
-            width = block.box_coords[1][0] - block.box_coords[0][0]
-            height = block.box_coords[2][1] - block.box_coords[1][1]
-            font_print = render_text(block.text, "arial.ttf", 15, int(width), int(height))
-            img_frag = get_image_text_fragment(image, block.box_coords)
-            img_sim = float(glyph_similarity(img_frag, font_print))
+        for bi, block in enumerate(blocks):
+            save_image(
+                get_image_text_fragment(image, block.box_coords),
+                f"results/{Path(image_path).name}_{bi}.png",
+                "RGB",
+            )
             processed = TextBlockResult(
                 text=block.text,
                 confidence=block.confidence,
-                similarity=img_sim,
+                similarity=0,  # не вычисляется в текущей реализации
                 box_coords=block.box_coords,
             )
             result.append(processed)
