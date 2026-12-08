@@ -1,10 +1,12 @@
+from pathlib import Path
+
 from pydantic import BaseModel, Field, field_validator
 
-from modules.comparator import glyph_similarity
+from config import RES_FOLDER
 from modules.cropper import get_image_text_fragment
 from modules.loader import load_image
-from modules.printer import render_text
 from modules.reader import Reader, TextBlock
+from modules.saver import save_image
 
 
 class TextBlockResult(TextBlock):
@@ -31,7 +33,7 @@ class AnalysisResult(BaseModel):
 
     image_path: str
     image_shape: tuple[int, int, int]
-    blocks: list[TextBlockResult]
+    blocks: list[TextBlock]
 
     @field_validator("image_shape")
     def validate_image_shape(cls, value: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -53,16 +55,17 @@ class ImageProcessor:
         image = load_image(image_path)
         blocks = self.reader.recognize(image)
         result = []
-        for block in blocks:
-            width = block.box_coords[1][0] - block.box_coords[0][0]
-            height = block.box_coords[2][1] - block.box_coords[1][1]
-            font_print = render_text(block.text, "arial.ttf", 15, int(width), int(height))
-            img_frag = get_image_text_fragment(image, block.box_coords)
-            img_sim = float(glyph_similarity(img_frag, font_print))
-            processed = TextBlockResult(
+        RES_FOLDER.mkdir(exist_ok=True)
+
+        for bi, block in enumerate(blocks):
+            save_image(
+                get_image_text_fragment(image, block.box_coords),
+                RES_FOLDER / f"{Path(image_path).name}_{bi}.png",
+                "RGB",
+            )
+            processed = TextBlock(
                 text=block.text,
                 confidence=block.confidence,
-                similarity=img_sim,
                 box_coords=block.box_coords,
             )
             result.append(processed)

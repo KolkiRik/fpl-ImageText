@@ -20,3 +20,6 @@ format: ## Отформатировать код
 
 run: ## Запустить прототип с тестовыми файлами (с проверкой логирования несуществующего файла)
 	poetry run python src/main.py data/test_hello.png data/test_four_lines.jpg data/test_hello_eng.png data/test_three_lines_eng.png data/fake.png
+
+clean: ## Очистить сохранённые фрагменты с текстом
+	rm -r results
