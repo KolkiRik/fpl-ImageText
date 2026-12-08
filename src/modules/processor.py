@@ -2,6 +2,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, field_validator
 
+from config import RES_FOLDER
 from modules.cropper import get_image_text_fragment
 from modules.loader import load_image
 from modules.reader import Reader, TextBlock
@@ -32,7 +33,7 @@ class AnalysisResult(BaseModel):
 
     image_path: str
     image_shape: tuple[int, int, int]
-    blocks: list[TextBlockResult]
+    blocks: list[TextBlock]
 
     @field_validator("image_shape")
     def validate_image_shape(cls, value: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -54,16 +55,17 @@ class ImageProcessor:
         image = load_image(image_path)
         blocks = self.reader.recognize(image)
         result = []
+        RES_FOLDER.mkdir(exist_ok=True)
+
         for bi, block in enumerate(blocks):
             save_image(
                 get_image_text_fragment(image, block.box_coords),
-                f"results/{Path(image_path).name}_{bi}.png",
+                RES_FOLDER / f"{Path(image_path).name}_{bi}.png",
                 "RGB",
             )
-            processed = TextBlockResult(
+            processed = TextBlock(
                 text=block.text,
                 confidence=block.confidence,
-                similarity=0,  # не вычисляется в текущей реализации
                 box_coords=block.box_coords,
             )
             result.append(processed)

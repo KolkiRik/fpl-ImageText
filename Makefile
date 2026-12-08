@@ -22,4 +22,4 @@ run: ## Запустить прототип с тестовыми файлами
 	poetry run python src/main.py data/test_hello.png data/test_four_lines.jpg data/test_hello_eng.png data/test_three_lines_eng.png data/fake.png
 
 clean: ## Очистить сохранённые фрагменты с текстом
-	rm results/*.png
+	rm -r results
