@@ -1,4 +1,4 @@
-.PHONY: help install test lint format run clean
+.PHONY: help install test lint format run api-run api-ping clean
 
 help:
 	@echo "Доступные команды:"
@@ -20,6 +20,12 @@ format: ## Отформатировать код
 
 run: ## Запустить прототип с тестовыми файлами (с проверкой логирования несуществующего файла)
 	poetry run python src/main.py data/test_hello.png data/test_four_lines.jpg data/test_hello_eng.png data/test_three_lines_eng.png data/fake.png
+
+api-run: ## Запустить API сервер
+	poetry run uvicorn src.api.api_main:app --reload
+
+api-ping: ## Тест работы API сервера (запускать после запуска api-run, в отдельном терминале)
+	curl "http://127.0.0.1:8000/ping"
 
 clean: ## Очистить сохранённые фрагменты с текстом
 	rm -r results
