@@ -1,25 +1,24 @@
 from pathlib import Path
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, field_validator
 
-from config import RES_FOLDER
+from config import IMG_FOLDER
 from modules.cropper import get_image_text_fragment
 from modules.loader import load_image
 from modules.reader import Reader, TextBlock
 from modules.saver import save_image
 
+# class TextBlockResult(TextBlock):
+#     """Класс одного распознонного текста наследуемый от класса TextBlock с дополнительным атрибутом similarity.
 
-class TextBlockResult(TextBlock):
-    """Класс одного распознонного текста наследуемый от класса TextBlock с дополнительным атрибутом similarity.
+#     Атрибуты:
+#         box_coords: координаты фрагмента, в котором был найден текст (левая верхняя, правая верхняя, правая нижняя, левая нижняя)
+#         text: распознанный текст (строка)
+#         confidence: уверенность модели в правильности прочитанного текста (от 0 до 1)
+#         similarity: схожесть двух сравниваемых изображений
+#     """
 
-    Атрибуты:
-        box_coords: координаты фрагмента, в котором был найден текст (левая верхняя, правая верхняя, правая нижняя, левая нижняя)
-        text: распознанный текст (строка)
-        confidence: уверенность модели в правильности прочитанного текста (от 0 до 1)
-        similarity: схожесть двух сравниваемых изображений
-    """
-
-    similarity: float = Field(ge=0, le=1)
+#     similarity: float = Field(ge=0, le=1)
 
 
 class AnalysisResult(BaseModel):
@@ -54,19 +53,13 @@ class ImageProcessor:
         """Функция анализа заданного изображения."""
         image = load_image(image_path)
         blocks = self.reader.recognize(image)
-        result = []
-        RES_FOLDER.mkdir(exist_ok=True)
+
+        IMG_FOLDER.mkdir(exist_ok=True, parents=True)
 
         for bi, block in enumerate(blocks):
             save_image(
                 get_image_text_fragment(image, block.box_coords),
-                RES_FOLDER / f"{Path(image_path).name}_{bi}.png",
+                IMG_FOLDER / f"{Path(image_path).name}_{bi}.png",
                 "RGB",
             )
-            processed = TextBlock(
-                text=block.text,
-                confidence=block.confidence,
-                box_coords=block.box_coords,
-            )
-            result.append(processed)
-        return AnalysisResult(image_path=image_path, image_shape=tuple(image.shape), blocks=result)
+        return AnalysisResult(image_path=image_path, image_shape=tuple(image.shape), blocks=blocks)
