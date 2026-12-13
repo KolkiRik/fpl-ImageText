@@ -17,8 +17,8 @@ def save_csv(result: AnalysisResult, path: str) -> None:
     path = Path(path)
     path.parent.mkdir(exist_ok=True, parents=True)
 
-    with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
         writer.writeheader()
         for num, block in enumerate(result.blocks, start=1):
             writer.writerow(
