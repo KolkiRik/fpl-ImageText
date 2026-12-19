@@ -27,7 +27,7 @@ def test_reader_recognize(monkeypatch) -> None:
 
     # Временно заменяем метод readtext у модели
     monkeypatch.setattr(
-        "src.modules.reader.easyocr.Reader",
+        "modules.reader.easyocr.Reader",
         lambda *args, **kwargs: None,
     )
 
