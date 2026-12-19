@@ -1,6 +1,10 @@
+import logging
+
 from fastapi import FastAPI, HTTPException
 
 from modules.processor import ImageProcessor
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="ImageText API")
 processor = ImageProcessor()
@@ -15,14 +19,17 @@ def ping() -> dict[str, str]:
 @app.post("/process")
 def process(image_path: str) -> dict:
     """Получение текста из изображения по указанному пути."""
+    logger.info("Запрос /process: %s", image_path)
     try:
         result = processor.process(image_path)
     except FileNotFoundError:
+        logger.warning("Файл не найден: %s", image_path)
         raise HTTPException(
             status_code=404,
             detail={"message": f"Файл не найден по пути {image_path}", "result": None},
         ) from None
     except Exception as exc:
+        logger.warning("Ошибка обработки %s", image_path)
         raise HTTPException(
             status_code=422,
             detail={"message": f"Не удалось обработать {image_path}: {exc}", "result": None},

@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 from pydantic import BaseModel, field_validator
@@ -7,6 +8,8 @@ from modules.cropper import get_image_text_fragment
 from modules.loader import load_image
 from modules.reader import Reader, TextBlock
 from modules.saver import save_image
+
+logger = logging.getLogger(__name__)
 
 # class TextBlockResult(TextBlock):
 #     """Класс одного распознанного текста наследуемый от класса TextBlock с дополнительным атрибутом similarity.
@@ -51,8 +54,11 @@ class ImageProcessor:
 
     def process(self, image_path: str) -> AnalysisResult:
         """Функция анализа заданного изображения."""
+        logger.info("Обработка изображения: %s", image_path)
         image = load_image(image_path)
+        logger.debug("Размер изображения: %s", image.shape)
         blocks = self.reader.recognize(image)
+        logger.info("Найдено блоков: %d", len(blocks))
 
         IMG_FOLDER.mkdir(exist_ok=True, parents=True)
 
