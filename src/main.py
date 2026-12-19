@@ -1,6 +1,9 @@
 import argparse
 import logging
+from pathlib import Path
 
+from config import CSV_FOLDER
+from modules.csv_exporter import save_csv
 from modules.processor import ImageProcessor
 
 
@@ -38,6 +41,9 @@ def main() -> None:
             image_path,
             len(result.blocks),
         )
+
+        csv_path = CSV_FOLDER / f"{Path(image_path).stem}.csv"
+        save_csv(result, csv_path)
 
 
 if __name__ == "__main__":
