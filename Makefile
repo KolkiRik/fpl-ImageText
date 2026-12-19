@@ -1,4 +1,4 @@
-.PHONY: help install test lint format run api-run api-ping clean
+.PHONY: help install test lint format run api-run api-ping api-process clean
 
 help:
 	@echo "Доступные команды:"
@@ -24,8 +24,14 @@ run: ## Запустить прототип с тестовыми файлами
 api-run: ## Запустить API сервер
 	poetry run uvicorn src.api.api_main:app --reload
 
-api-ping: ## Тест работы API сервера (запускать после запуска api-run, в отдельном терминале)
+api-ping: ## Протестировать работу API сервера (запускать после запуска api-run, в отдельном терминале)
 	curl "http://127.0.0.1:8000/ping"
+
+api-process: ## Расшифровать одно изображение на сервере (запуск: make api-process PROCESS_PATH={ваш_путь})
+	curl -X POST \
+	"http://127.0.0.1:8000/process?image_path=$(PROCESS_PATH)" \
+	-H "accept: */*" \
+	-d ""
 
 clean: ## Очистить результаты работы программы
 	rm -r results
