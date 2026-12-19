@@ -27,7 +27,7 @@ api-run: ## Запустить API сервер
 api-ping: ## Протестировать работу API сервера (запускать после запуска api-run, в отдельном терминале)
 	curl "http://127.0.0.1:8000/ping"
 
-api-process: ## Расшифровать одно изображение на сервере (запуск: make api-process PROCESS_PATH={ваш_путь})
+api-process: ## Расшифровать одно изображение на сервере (запуск: make api-process PROCESS_PATH=ваш_путь)
 	curl -X POST \
 	"http://127.0.0.1:8000/process?image_path=$(PROCESS_PATH)" \
 	-H "accept: */*" \
