@@ -1,10 +1,13 @@
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
 from modules.saver import save_image
 
 
-def test_save_image(tmp_path):
+def test_save_image(tmp_path: Path) -> None:
+    """Проверяет сохранение изображения."""
     img_array = np.zeros((10, 20, 3), dtype=np.uint8)
     img_array[:, :] = [255, 0, 0]
 

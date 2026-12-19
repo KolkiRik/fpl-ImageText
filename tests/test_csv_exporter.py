@@ -1,11 +1,13 @@
 import csv
+from pathlib import Path
 
 from modules.csv_exporter import save_csv
 from modules.processor import AnalysisResult
 from modules.reader import TextBlock
 
 
-def test_save_csv(tmp_path):
+def test_save_csv(tmp_path: Path) -> None:
+    """Проверяет сохранение результатов анализа в CSV."""
     result = AnalysisResult(
         image_path="test.png",
         image_shape=(100, 100, 3),

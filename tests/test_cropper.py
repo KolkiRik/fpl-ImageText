@@ -4,7 +4,7 @@ from modules.cropper import get_image_text_fragment
 
 
 def test_get_image_text_fragment() -> None:
-    """Проверяет, корректно ли вырезано изображение"""
+    """Проверяет, корректно ли вырезано изображение."""
     image = np.zeros((10, 10, 3), dtype=np.uint8)
 
     # Заполняем нужную область красным цветом
@@ -24,7 +24,7 @@ def test_get_image_text_fragment() -> None:
 
 
 def test_fragment_coordinates() -> None:
-    """Проверяет, верно ли вырезано по координатом"""
+    """Проверяет, верно ли вырезано по координатам."""
     image = np.arange(300).reshape(10, 10, 3)
 
     bbox = [
@@ -42,7 +42,7 @@ def test_fragment_coordinates() -> None:
 
 
 def test_fragment_is_numpy_array() -> None:
-    """Проверяет, что результат является массивом NumPy"""
+    """Проверяет, что результат является массивом NumPy."""
     image = np.zeros((10, 10, 3), dtype=np.uint8)
 
     bbox = [

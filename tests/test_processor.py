@@ -4,9 +4,8 @@ from modules.processor import AnalysisResult
 from modules.reader import TextBlock
 
 
-
-def test_analysis_result():
-    """Проверяет результаты анализа"""
+def test_analysis_result() -> None:
+    """Проверяет результаты анализа."""
     result = AnalysisResult(
         image_path="test.png",
         image_shape=(100, 100, 3),
@@ -25,8 +24,8 @@ def test_analysis_result():
     assert result.blocks[0].text == "Привет"
 
 
-def test_invalid_image_shape():
-    """Проверяет размеры изображения"""
+def test_invalid_image_shape() -> None:
+    """Проверяет размеры изображения."""
     with pytest.raises(ValueError):
         AnalysisResult(
             image_path="test.png",
