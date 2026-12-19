@@ -9,7 +9,7 @@ from modules.reader import Reader, TextBlock
 from modules.saver import save_image
 
 # class TextBlockResult(TextBlock):
-#     """Класс одного распознонного текста наследуемый от класса TextBlock с дополнительным атрибутом similarity.
+#     """Класс одного распознанного текста наследуемый от класса TextBlock с дополнительным атрибутом similarity.
 
 #     Атрибуты:
 #         box_coords: координаты фрагмента, в котором был найден текст (левая верхняя, правая верхняя, правая нижняя, левая нижняя)

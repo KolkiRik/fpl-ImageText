@@ -22,7 +22,7 @@ run: ## Запустить прототип с тестовыми файлами
 	poetry run python src/main.py data/test_hello.png data/test_four_lines.jpg data/test_hello_eng.png data/test_three_lines_eng.png data/fake.png
 
 api-run: ## Запустить API сервер
-	poetry run uvicorn src.api.api_main:app --reload
+	poetry run uvicorn api.api_main:app --reload --app-dir src
 
 api-ping: ## Протестировать работу API сервера (запускать после запуска api-run, в отдельном терминале)
 	curl "http://127.0.0.1:8000/ping"

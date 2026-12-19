@@ -1,11 +1,6 @@
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).absolute().parent.parent))
-
 from fastapi import FastAPI, HTTPException
 
-from src.modules.processor import ImageProcessor
+from modules.processor import ImageProcessor
 
 app = FastAPI(title="ImageText API")
 processor = ImageProcessor()
