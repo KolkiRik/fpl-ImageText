@@ -1,11 +1,13 @@
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
-from src.modules.loader import load_image
+from modules.loader import load_image
 
 
-def test_load_image(tmp_path: str) -> None:
-    """Проверяет.....заглушка."""
+def test_load_image(tmp_path: Path) -> None:
+    """Проверяет загрузку изображения."""
     image_path = tmp_path / "test.png"
 
     image = Image.new("RGB", (20, 10), color=(255, 0, 0))
