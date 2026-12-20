@@ -1,7 +1,10 @@
 import csv
+import logging
 from pathlib import Path
 
 from modules.processor import AnalysisResult
+
+logger = logging.getLogger(__name__)
 
 FIELDNAMES = ["block_num", "text", "confidence"]
 
@@ -28,3 +31,4 @@ def save_csv(result: AnalysisResult, path: str) -> None:
                     "confidence": block.confidence,
                 }
             )
+    logger.info("CSV сохранён: %s (блоков: %d)", path, len(result.blocks))

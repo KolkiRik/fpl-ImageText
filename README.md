@@ -23,7 +23,7 @@ fpl-ImageText/
 │ ├── main.py # Основной функционал проекта
 │ ├── config.py # пути к папкам results/images и results/csv
 │ ├── api/
-│ │ └── main.py # FastAPI-приложение
+│ │ └── api_main.py # FastAPI-приложение
 │ └── modules/
 │ ├── loader.py # загрузка изображения в numpy-массив
 │ ├── reader.py # распознавание текста при помощи EasyOCR
@@ -31,12 +31,12 @@ fpl-ImageText/
 │ ├── saver.py # сохранение изображений текста, найденного на переданных изображениях
 │ ├── csv_exporter.py # сохранение результатов в CSV
 │ └── processor.py # ImageProcessor: полный пайплайн анализа одного изображения
-├── tests/ # pytest-тесты
-├── data/ # тестовые входные изображения 
-├── results/ # выходные файлы 
+├── tests/ # pytest-тесты (загрузка, OCR, сохранение файлов, API-тесты)
+├── data/ # тестовые входные файлы 
+├── results/ # выходные файлы. Появляется только после первого запуска программы локально.
 │ ├── images/ # вырезанные фрагменты
 │ └── csv/ # таблицы с результатами
-├── Makefile # команды: install, test, lint, format, run, run-api
+├── Makefile # команды: install, test, lint, format, run, api-run и др.
 ├── pyproject.toml # зависимости и настройки (Poetry, Ruff, pytest)
 ├── poetry.lock # зафиксированные версии зависимостей
 ├── .pre-commit-config.yaml # хуки pre-commit (Ruff, pytest)
@@ -105,6 +105,10 @@ fpl-ImageText/
       poetry run ruff check --fix src tests
 	   poetry run ruff format src tests
       ``` 
+   4) Пре-коммит:
+      ```bash
+      poetry run pre-commit install --install-hooks
+      ```
 
 ## Запуск программы
    ```bash
@@ -120,18 +124,50 @@ fpl-ImageText/
    Результаты сохраняются в results/images/ (вырезанные фрагменты) и results/csv/ (таблицы с распознанным текстом)
 
 ## Работа с API
-   WIP
+API на FastAPI запускается из корня проекта:
+```bash
+make api-run
+```
+или напрямую:
+```bash
+poetry run uvicorn api.api_main:app --reload --app-dir src
+```
+Сервер поднимается на http://127.0.0.1:8000. Swagger-документация — http://127.0.0.1:8000/docs.
+
+Эндпоинты:
+- GET /ping — проверка доступности сервиса. Ответ: {"message": "pong"}.
+
+- POST /process?image_path=<путь> — распознаёт текст на изображении по указанному пути. Возвращает {"message": "...", "result": [...]} с блоками (text, confidence, box_coords).
+
+   * 404 — файл не найден;
+
+   * 400 — файл не удалось обработать (битое изображение, ошибка OCR);
+
+   * 422 — невалидный запрос (например, не передан image_path).
+
+Проверка эндпоинтов (в терминале, отличном от того, где запускался uvicorn):
+```bash
+make api-ping                                
+make api-process PROCESS_PATH=data/test_hello.png   
+```
+или напрямую через curl:
+```bash
+curl "http://127.0.0.1:8000/ping"
+curl -X POST "http://127.0.0.1:8000/process?image_path=data/test_hello.png" #вместо data/test_hello.png можно прописать путь к вашему файлу
+```
 
 
 ##  Будущие добавления в проект:
    * Функционал распознования шрифта
-   *
+   * Нагрузочное тестирование
 
 ## Ограничения проекта:
    * Файлы требуется передавать через их локальный путь, вместо самого файла
    * Утилита работает на CPU, что может снижать скорость работы по сравнению с GPU
 
-## Использование генеративных моделей:
+# Использование генеративных моделей:
+## Deepseek
    * Makefile: make help
    * pyproject.toml: установка pytorch через cpu при помощи poetry, исправление конфликтов в tool.ruff.ignore
    * README.md: Структура проекта
+   * Первоначальная задумка и процесс работы над проектом

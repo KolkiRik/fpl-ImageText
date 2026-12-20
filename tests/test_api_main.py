@@ -41,3 +41,33 @@ def test_process_success(monkeypatch: pytest.MonkeyPatch) -> None:
     assert data["message"] == "test.png: найдено блоков 1"
     assert len(data["result"]) == 1
     assert data["result"][0]["text"] == "Привет"
+
+
+def test_process_file_not_found(monkeypatch: pytest.MonkeyPatch) -> None:
+    """API возвращает 404, если файла нет."""
+
+    def fake_process(image_path: str) -> None:
+        raise FileNotFoundError("Изображения не существует")
+
+    monkeypatch.setattr("api.api_main.processor.process", fake_process)
+
+    response = client.post("/process", params={"image_path": "fake.png"})
+
+    assert response.status_code == 404
+    detail = response.json()["detail"]
+    assert "Файл не найден" in detail["message"]
+
+
+def test_process_processing_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    """API возвращает 422, если не удалось обработать."""
+
+    def fake_process(image_path: str) -> None:
+        raise Exception("Некорректный файл")
+
+    monkeypatch.setattr("api.api_main.processor.process", fake_process)
+
+    response = client.post("/process", params={"image_path": "fake.txt"})
+
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert "Не удалось обработать" in detail["message"]
