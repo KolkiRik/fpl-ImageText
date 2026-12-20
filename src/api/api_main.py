@@ -34,7 +34,7 @@ def process(image_path: str) -> dict:
             detail={"message": f"Файл не найден по пути {image_path}", "result": None},
         ) from None
     except Exception as exc:
-        logger.warning("Ошибка обработки %s", image_path)
+        logger.exception("Ошибка обработки %s", image_path)
         raise HTTPException(
             status_code=422,
             detail={"message": f"Не удалось обработать {image_path}: {exc}", "result": None},
